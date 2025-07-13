@@ -1,8 +1,8 @@
-
-import time
 import subprocess
+import time
+import sys
+sys.stdout.reconfigure(encoding='utf-8', line_buffering=True)
 
-# Strategy scripts to run in sequence
 strategies = [
     "btc_strategy.py",
     "eth_strategy.py",
@@ -14,7 +14,7 @@ strategies = [
 def run_strategy(script_name):
     print(f"\n🌀 Running: {script_name}")
     try:
-        result = subprocess.run(["python", script_name], capture_output=True, text=True)
+        result = subprocess.run(["python", script_name], capture_output=True, text=True, encoding="utf-8")
         print(result.stdout)
         if result.stderr:
             print(f"⚠️ Error in {script_name}:\n{result.stderr}")
@@ -27,4 +27,4 @@ while True:
     for script in strategies:
         run_strategy(script)
     print("\n⏳ Sleeping for 15 minutes before next run...")
-    time.sleep(900)  # Sleep for 15 minutes
+    time.sleep(900)
